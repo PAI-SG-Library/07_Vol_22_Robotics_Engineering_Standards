@@ -5,258 +5,104 @@
 - [Statera Library Portal](https://statera-library.github.io/)
 <!-- PAI-SG-LINKS:END -->
 
-# Statera Working Group — Physical AI Knowledge Initiative
+# Robotics Engineering Standards — HRS Series (Volume 22)
 
 > **Repository Status: Manuscript Upload in Progress**  
 > The manuscript and technical materials for this repository are currently being prepared and uploaded. Please check back for updates.
 
+## About This Volume
+
+**Robotics Engineering Standards — Volume 22** consolidates the HRS (Hills Robotics Engineering Standards) manuscript series into a practical engineering reference for robot electrical and electronic systems. Its purpose is to promote consistent system boundaries, interface definitions, protection strategies, verification evidence, and lifecycle documentation across multiple robot classes. The currently published repository contains fourteen HRS standards, from HRS-001 through HRS-014, covering foundational electrical design and platform-specific architectures. The planned HRS-999 Engineering Glossary is listed in the editorial outline but does not currently exist as a repository directory.
+
+The manuscripts use the language of engineering requirements, including design responsibilities, verification expectations, and criteria that can be tailored to specific products. They should be read as an internal technical standardization framework rather than as independently issued international standards, externally certified products, or proof of regulatory compliance. In particular, an architecture requirement must still be backed by appropriate engineering analysis, test records, risk assessment, and the external standards applicable to the intended product and operating jurisdiction.
+
+The HRS collection supports traceability from conceptual architecture to manufacturing and field service. A common electrical architecture alone cannot determine every fuse, wire, sensor, or processor choice: the final implementation depends on actual load cases, physical layout, environmental conditions, real-time constraints, maintainability, and safety objectives. The following standards are intended to be used together so that physical interfaces, control systems, and verification plans remain mutually consistent.
+
+**HRS-001 Electrical Architecture** — This standard establishes a shared electrical and electronic architecture for robotics platforms. It defines how energy sources, distribution equipment, controllers, sensors, actuators, communication networks, safety interfaces, and service facilities should be partitioned and documented. The core objective is architectural consistency across product variants without requiring identical components in every robot. Power budgets, system boundaries, interface-control documents, configuration identifiers, failure containment, and verification responsibilities must be defined early enough to guide detailed subsystem development. This foundational standard supplies the organizing framework for the more specialized HRS documents.
+
+**HRS-002 Harness Design** — Harness engineering translates an electrical architecture into durable physical wiring. The standard addresses conductor sizing, insulation, environmental exposure, branch routing, abrasion and bend protection, strain relief, shielding, identification, fastening, assembly instructions, and end-of-line inspection. Different platforms expose cable assemblies to repeated articulation, vibration, water intrusion, temperature changes, and maintenance operations, so installation requirements must follow the actual environment. The engineering process should link electrical load calculations and voltage-drop limits with drawings, connector pin assignments, continuity testing, mechanical allowances, and recorded manufacturing changes.
+
+**HRS-003 Connector Selection** — Connector selection considers the electrical and mechanical interface as a single design decision. Relevant parameters include continuous and peak current, voltage, signal integrity, contact resistance, mating endurance, locking method, ingress protection, thermal behavior, shielding continuity, and resistance to vibration or accidental disconnection. A standardized selection process improves interchangeability and reduces assembly mistakes, but each application still requires checks against its environment and duty cycle. Pin allocation, keying, crimp processes, cable sealing, service access, and lifecycle sourcing should be documented together with evidence supporting the selected connector family.
+
+**HRS-004 Fuse Protection** — Fuse and electrical protection design focuses on managing faults before they propagate to cables, converters, batteries, or critical equipment. The standard explores branch protection, protective-device ratings, short-circuit and overload behavior, inrush currents, selective coordination, wiring protection, and controlled energy isolation. Protection must be assessed against available fault energy, conductor capabilities, expected operating transients, and product-specific fault scenarios. A fuse is not a substitute for a complete safety concept or battery protection system. Schematics, calculations, test criteria, replacement rules, and diagnostic indications should make protective behavior traceable and serviceable.
+
+**HRS-005 Grounding** — Grounding and bonding practices affect personnel protection, electrical stability, electromagnetic compatibility, and measurement integrity. This standard examines the relationship among protective connections, chassis bonding, power returns, signal references, cable shields, isolated circuits, and high-frequency noise paths. Different voltage domains and communication interfaces may require different return-current and shielding strategies. Rather than applying a universal one-point rule, designers should analyze actual current paths, ground potential differences, conducted emissions, and fault conditions. Inspection points and measurable continuity or impedance criteria are important for production and maintenance.
+
+**HRS-006 Communication** — Robotics communication architecture connects distributed controllers, actuators, perception devices, safety equipment, and mission-level software. The standard considers interface selection, message definitions, address and device management, bus load, bandwidth, latency, determinism, synchronization, fault detection, and network segmentation. Protocol choices such as CAN-family networks or industrial Ethernet must follow real control and diagnostic requirements, not nominal data rates alone. Cable topology, termination, shielding, timing budgets, and loss-of-communication responses should be specified alongside software interfaces. Cross-platform consistency also depends on versioned data definitions and repeatable interoperability tests.
+
+**HRS-007 Calibration** — Calibration standardizes how a robotics system establishes and maintains trustworthy measurement and spatial references. The scope includes sensor intrinsic parameters, extrinsic transformations, actuator zero references, coordinate-frame conventions, alignment procedures, time-related offsets, equipment traceability, and recorded calibration results. Procedures should identify required instruments, environmental conditions, acceptance tolerances, adjustment limits, and re-calibration triggers. Field performance can deteriorate because of mechanical changes, impacts, wear, replacement modules, or temperature variation. Calibration records and uncertainty estimates help engineering teams distinguish hardware defects from measurement and registration errors.
+
+**HRS-008 Safety** — Safety requirements are defined at product level because a mobile robot, manipulator, outdoor autonomous vehicle, cargo UAV, quadruped, and humanoid do not share identical hazards or operating environments. The standard frames risk assessment, protective functions, safe-state transitions, emergency stopping, motion inhibition, fault detection, operating limits, and safety verification within a common governance model. Protection must consider foreseeable perception degradation, loss of localization, controller faults, power anomalies, and interaction with people or infrastructure. Applicable regulations and consensus standards depend on the product and jurisdiction. An internal HRS requirement is not by itself external certification or evidence of regulatory compliance.
+
+**HRS-009 AMR** — The autonomous mobile robot standard applies common electrical design rules to indoor and related ground-mobile platforms. It considers traction and steering drives, battery systems, power distribution, charging interfaces, navigation sensors, onboard controllers, emergency stopping, protective sensing, and fleet communications. Vehicle packaging affects wiring, vibration resistance, thermal management, service access, and the separation of safety-related circuits from ordinary autonomy functions. Requirements should address docking and charging states, loss of network connection, degraded localization, obstacle encounters, maintenance modes, and measurable acceptance tests. Platform variations need explicit interface and operating assumptions rather than informal exceptions.
+
+**HRS-010 Manipulator** — Manipulator electrical standards cover articulated arms and their integrated motion infrastructure. Topics include servo drives, joint encoders, distributed power supplies, control network timing, tool-side interfaces, gripper signals, cable routing, and end-effector exchange. Repeatable manipulation depends on coordinated mechanical, electrical, and software definitions: axis naming, torque and speed limits, tool identification, calibration, connector mapping, and fault behavior must be consistent across components. Mobile manipulation adds power-sharing, base-arm coordination, and changing stability conditions. Requirements should distinguish operational motion control from independently evaluated protective functions and consider safe service and tool-change procedures.
+
+**HRS-011 Outdoor Vehicle** — Outdoor autonomous vehicle architecture must accommodate variable terrain, weather exposure, thermal extremes, higher kinetic energy, and the need for dependable navigation under uncertain positioning. The standard connects drive-by-wire subsystems, vehicle power, actuator control, GNSS and inertial sensing, communications, emergency intervention, and operational boundary management. Electrical interfaces should be designed for moisture, dust, vibration, surge events, and maintenance in field conditions. Fault responses must address braking, steering, localization integrity, communication loss, and safe cessation of autonomous operation. Validation requires representative operating scenarios rather than indoor-only bench evidence.
+
+**HRS-012 Cargo UAV** — The cargo UAV standard treats flight-critical avionics, propulsion, mission equipment, payload systems, communications, and utilities as distinct electrical domains with defined failure boundaries. It examines high-power distribution, protection, redundancy, isolation, health monitoring, communication, and critical power continuity. A noncritical payload fault should not be permitted to cascade into essential flight-control functions. The framework can support different cargo-aircraft configurations while requiring platform-specific engineering for voltage levels, propulsion loads, environmental exposure, and redundancy. This internal architectural guidance does not establish airworthiness approval; certification and flight testing require separate applicable procedures and evidence.
+
+**HRS-013 Quadruped** — Quadruped electrical design integrates distributed leg actuators, compact drives, sensors, batteries, control networks, and onboard computing in a platform subjected to repeated dynamic loading. The standard emphasizes peak and regenerative power, synchronized joint feedback, harsh motion-related harness stresses, connector reliability, vibration, thermal limits, and serviceable joint modules. Leg motion and environmental contact can create failure modes unlike those of wheeled robots. Designers should specify how the platform reacts to encoder faults, communication interruption, low-voltage events, overheating, falls, and unexpected contact. Verification should connect electrical measurements with representative gait and terrain conditions.
+
+**HRS-014 Humanoid** — Humanoid electrical architecture organizes the torso, head, arms, dexterous hands, legs, and distributed joints into a coherent power, communication, computing, and safety hierarchy. It addresses dynamic simultaneous actuator loads, protected distribution, high-density wiring, local servo control, tactile and perception interfaces, synchronized sensor feedback, and maintenance access. A humanoid must remain electrically predictable during complex contact-rich behaviors, not only during nominal walking demonstrations. Requirements should include voltage transients, regenerative motion, cable bend life, thermal limits, fault containment, controlled stopping, and calibration of replaceable modules. Learned AI behavior must operate through bounded, documented hardware interfaces and separately assessed protective measures.
+
+**HRS-999 — Engineering Glossary (planned, not yet uploaded).** The editorial structure includes a shared vocabulary for electrical architecture, harnesses, connector engineering, protection, grounding, communications, calibration, functional safety, platform interfaces, test terminology, and configuration management. The glossary is not present in the current GitHub repository, so this README does not link to a nonexistent folder or claim that the manuscript is available. When the material is added, its scope and link can be revised against the actual published files.
+
+**Applying the standard series.** Engineering teams can use HRS-001 to establish a system-level baseline, HRS-002 through HRS-008 to address cross-cutting implementation disciplines, and HRS-009 through HRS-014 to specialize requirements for particular robot classes. The resulting technical package may include architecture diagrams, interface-control documents, schematics, wiring and pinout tables, communication definitions, power and thermal budgets, hazard analyses, calibration instructions, validation matrices, service procedures, and revision records. Cross-references should be explicitly managed when one document changes a requirement affecting another.
+
+The **Statera Library** makes these manuscripts discoverable within a broader Physical AI engineering knowledge initiative. They complement the **Physical AI Spider Grid (PAI-SG)** perspective by linking reliable physical implementation at the Edge with development, evaluation, and coordination capabilities at On-Premise and Cloud layers. AI models and fleet services rely on power integrity, trustworthy sensing, predictable actuation, resilient communication, and verifiable safety boundaries. The standard series provides a systematic way to specify and evaluate those prerequisites while avoiding unsupported claims of proven field performance or formal conformity.
+
+---
+
+## Standards Directory
+
+- [HRS-001 Electrical Architecture](HRS_001_Electrical_Architecture/)
+- [HRS-002 Harness Design](HRS_002_Harness_Design/)
+- [HRS-003 Connector Selection](HRS_003_Connector_Selection/)
+- [HRS-004 Fuse Protection](HRS_004_Fuse_Protection/)
+- [HRS-005 Grounding](HRS_005_Grounding/)
+- [HRS-006 Communication](HRS_006_Communication/)
+- [HRS-007 Calibration](HRS_007_Calibration/)
+- [HRS-008 Safety](HRS_008_Safety/)
+- [HRS-009 AMR](HRS_009_AMR/)
+- [HRS-010 Manipulator](HRS_010_Manipulator/)
+- [HRS-011 Outdoor Vehicle](HRS_011_Outdoor_Vehicle/)
+- [HRS-012 Cargo UAV](HRS_012_Cargo_UAV/)
+- [HRS-013 Quadruped](HRS_013_Quadruped/)
+- [HRS-014 Humanoid](HRS_014_Humanoid/)
+- **HRS-999 Engineering Glossary:** Planned; repository directory not yet available.
+
+---
 
 ## About This Working Group
 
-The Statera Working Group is an open technical knowledge initiative dedicated to building a systematic body of knowledge around **Physical AI, autonomous robotics, embodied intelligence, robot software, AI infrastructure, and intelligent mobility systems**.
+The **Statera Working Group** is an international-facing technical knowledge initiative dedicated to systematic resources on **Physical AI, autonomous robotics, electrical architecture, embodied intelligence, robot software, and intelligent mobility systems**. Its manuscripts connect foundational principles, reference architectures, engineering practices, and documented research questions. The HRS documents retain their original internal standard identifiers and nomenclature for technical traceability.
 
-The repositories maintained under this organization are primarily structured as technical manuscripts, reference architectures, engineering studies, and conceptual books intended to explore the technologies required for the next generation of Physical AI systems.
-
-This initiative is led by **Richard Minsoo Go, Head of AI at Hills Robotics**, with a particular focus on connecting artificial intelligence research with deployable physical systems.
-
-Our objective extends beyond conventional robotics. We are exploring architectures in which robots become intelligent physical agents connected through Edge AI, On-Premise AI, foundation models, world models, simulation environments, data infrastructure, fleet intelligence, and enterprise systems.
-
----
-
-## Hills Robotics
-
-**Hills Robotics** is a robotics technology company based in the Pangyo technology ecosystem in South Korea.
-
-The company originated from autonomous indoor mobile robotics and has developed technologies for autonomous navigation, intelligent mobile robots, robot management systems, and multi-robot operation.
-
-Our current technology roadmap extends significantly beyond conventional indoor AMRs.
-
-We are developing **high-performance autonomous robotic platforms capable of operating in outdoor and complex real-world environments**, where perception, localization, planning, control, multi-sensor fusion, real-time AI inference, safety, and fleet intelligence must operate as an integrated system.
-
-Hills Robotics is a startup with a compact engineering organization. Rather than attempting to compete through manufacturing scale alone, our strategy is to build highly integrated Physical AI architectures capable of connecting robotics, artificial intelligence, data infrastructure, and real-world business operations.
-
-Official Website:
-
-https://hillslogis.com/
-
----
-
-## Physical AI Spider Grid (PASG)
+## Physical AI Spider Grid (PAI-SG)
 
 ![Physical AI Spider Grid](assets/Spider_Grid.png)
 
-The **Physical AI Spider Grid (PASG)** represents our architectural vision for connecting autonomous machines, Edge AI, On-Premise AI, Cloud AI, mobility platforms, and enterprise intelligence into a unified Physical AI ecosystem.
-
-The architecture is designed around three major intelligence layers.
-
-**Edge AI** provides real-time intelligence directly on autonomous machines. Perception, sensor fusion, localization, mapping, planning, control, safety, and real-time inference are executed as close as possible to the physical system.
-
-**On-Premise AI** provides collective intelligence across robots and operational environments. High-performance GPU computing, data lakes, digital twins, simulation, training, fleet orchestration, robot management systems, and enterprise integration can be consolidated into what we describe as an **Intelligence Cabinet**.
-
-**Cloud AI** extends the architecture toward foundation models, global learning, cross-domain knowledge, large-scale model development, and distributed intelligence.
-
-The objective is not merely to build another generation of mobile robots.
-
-We intend to push **Edge AI and On-Premise AI toward the practical frontier of contemporary artificial intelligence**, while maintaining the deterministic control, reliability, safety, latency, and operational constraints required by real physical systems.
-
-Physical AI becomes substantially more valuable when intelligence is connected to actual business problems. Therefore, PASG is designed to connect autonomous machines with operational workflows, enterprise systems, data infrastructure, fleet management, simulation, optimization, and business decision processes.
-
-The result is an architecture in which AI does not simply analyze the physical world. It can **perceive, understand, decide, coordinate, act, learn, and continuously improve within it.**
-
----
-
-## Beyond Conventional Mobile Robots
-
-The robotic systems currently under development at Hills Robotics should not be understood simply as conventional mobility robots.
-
-Our direction includes **high-performance autonomous outdoor robotic platforms** designed for demanding real-world missions and environments.
-
-These systems combine high-performance onboard computing, multi-modal sensing, autonomous navigation, real-time perception, localization, planning, safety systems, and Edge AI. At the infrastructure level, they can be connected to an Intelligence Cabinet providing On-Premise AI, GPU computing, fleet intelligence, data management, digital twins, simulation, training, and operational orchestration.
-
-This creates a distributed intelligence architecture spanning:
-
-**Physical Robot → Edge AI → Physical AI Spider Grid → Intelligence Cabinet / On-Premise AI → Cloud AI → Enterprise & Business Systems**
-
-Some next-generation outdoor autonomous platforms and related technologies are not yet presented on the current Hills Robotics public website.
-
-For information regarding these systems, please contact us directly.
-
----
+The **Physical AI Spider Grid (PAI-SG)** integrates **Edge AI**, **On-Premise AI**, and **Cloud AI** into a collaborative Physical AI architecture. Edge systems carry out sensing, control, motion, and protection at or near the robot. On-Premise resources support simulation, technical development, integration, and verification. Cloud resources support shared knowledge and longer-horizon analysis. These intelligence layers do not replace electrical design discipline, risk assessment, or product-specific validation.
 
 ## Global Collaboration
 
-Hills Robotics is currently participating in multiple projects in Korea and internationally.
-
-We are actively interested in building relationships with organizations that can complement our technology with **global sales networks, distribution channels, system integration capabilities, manufacturing ecosystems, AI infrastructure, robotics technologies, research capabilities, or strategic investment.**
-
-Several technology and business collaborations are already underway. Some partners, projects, system architectures, and commercial programs cannot be publicly disclosed because they are subject to confidentiality and business agreements.
-
-We believe that the emerging Physical AI ecosystem cannot be built by a single company.
-
-It requires a global network connecting robotics companies, AI researchers, semiconductor and computing companies, sensor manufacturers, software developers, universities, system integrators, industrial customers, investors, and global distribution partners.
-
-We have now begun our serious exploration of the **Physical AI frontier**, and we welcome connections with people and organizations who want to build this ecosystem together.
-
----
+The Statera Working Group welcomes researchers, electrical and robotics engineers, educators, manufacturing specialists, and organizations interested in technical review, reproducible engineering, and cross-disciplinary collaboration. Contributions should preserve source attribution, intellectual property boundaries, technical accuracy, and clarity around the limits of available evidence.
 
 ## Research, Contribution, and Donation
 
-The repositories of the Statera Working Group are intended to contribute to the broader technical discussion around Physical AI.
-
-Researchers, engineers, developers, companies, universities, and independent contributors interested in these subjects are welcome to connect with us.
-
-If you would like to collaborate on Physical AI or autonomous robotics, participate in research or technology development, discuss international business cooperation, propose technology or platform integration, contribute technical knowledge, or support this GitHub knowledge initiative through sponsorship or donation, please contact us.
-
----
+The repositories are intended to support engineering education, research, technical exchange, and reference development. Research collaborations, contributions, and sponsorship or donation discussions supporting the broader initiative are welcome. Product-specific requirements and certification activities remain the responsibility of the implementing organization and relevant authorities.
 
 ## Contact
 
 **Richard Minsoo Go**  
-Head of AI, Hills Robotics  
 Statera Working Group
 
-**Personal / Research Contact:**  
-gominsoo888@gmail.com
-
-**Hills Robotics / Business Contact:**  
-minsoo.go@hillslogis.com
-
-**Hills Robotics:**  
-https://hillslogis.com/
-
-For inquiries regarding **next-generation outdoor autonomous robotic platforms, Physical AI Spider Grid, Intelligence Cabinet, Edge AI, or On-Premise AI architectures** that are not yet publicly presented on the company website, please contact us directly.
+**Personal / Research:** [gominsoo888@gmail.com](mailto:gominsoo888@gmail.com)  
+**Professional / Business (Hills Robotics):** [minsoo.go@hillslogis.com](mailto:minsoo.go@hillslogis.com)  
+**LinkedIn:** [Richard Minsoo Go](https://www.linkedin.com/in/ACoAAE9zpOEBysVwMVitPiTSBZFTYakIHHJ9yEo)
 
 ---
 
-**Physical AI Spider Grid (PASG)**  
-*Connecting Physical Intelligence — From Edge to Collective Intelligence — For a Smarter Real World*
-
-**Many Robots · One Intelligence · A Smarter Tomorrow**
-
----
-
-# Statera Working Group — Physical AI 지식 프로젝트
-
-> **저장소 상태: 원고 업로드 진행 중**  
-> 현재 이 저장소의 원고 및 기술 자료를 준비하여 업로드하고 있습니다. 순차적으로 업데이트될 예정입니다.
-
-
-## 워킹 그룹 소개
-
-Statera Working Group은 **피지컬 AI(Physical AI), 자율주행 로보틱스(Autonomous Robotics), 체화 지능(Embodied Intelligence), 로봇 소프트웨어(Robot Software), AI 인프라(AI Infrastructure), 지능형 모빌리티(Intelligent Mobility)**에 관한 체계적인 기술 지식 체계를 구축하기 위한 오픈 기술 지식 프로젝트입니다.
-
-이 GitHub Organization의 저장소들은 차세대 Physical AI 시스템에 필요한 기술을 연구하고 정리하기 위한 기술 원고, 참조 아키텍처(Reference Architecture), 엔지니어링 연구 및 개념서 형태로 구성되고 있습니다.
-
-이 프로젝트는 **Hills Robotics의 Head of AI인 Richard Minsoo Go**가 주도하고 있으며, 인공지능 연구를 실제 물리 시스템에 적용 가능한 기술 구조로 연결하는 것을 중요한 목표로 하고 있습니다.
-
-우리가 연구하는 대상은 기존 로봇 기술에 한정되지 않습니다. 로봇이 엣지 AI(Edge AI), 온프레미스 AI(On-Premise AI), 파운데이션 모델(Foundation Model), 월드 모델(World Model), 시뮬레이션(Simulation), 데이터 인프라(Data Infrastructure), 플릿 인텔리전스(Fleet Intelligence), 기업 시스템(Enterprise System)과 연결된 지능형 물리 에이전트(Intelligent Physical Agent)로 발전하는 구조를 연구하고 있습니다.
-
----
-
-## Hills Robotics
-
-**Hills Robotics**는 대한민국 판교 기술 생태계를 기반으로 활동하는 로보틱스 기술 기업입니다.
-
-회사는 실내 자율주행 모바일 로봇(Autonomous Indoor Mobile Robot)을 기반으로 성장했으며, 자율주행(Autonomous Navigation), 지능형 이동 로봇(Intelligent Mobile Robot), 로봇 관리 시스템(Robot Management System), 다중 로봇 운영(Multi-Robot Operation) 기술을 개발해 왔습니다.
-
-현재 Hills Robotics의 기술 로드맵은 기존 실내 AMR의 범위를 크게 넘어가고 있습니다.
-
-우리는 실외 및 복잡한 실제 환경에서 운용할 수 있는 **고성능 자율주행 로봇 플랫폼(High-Performance Autonomous Robotic Platform)**을 개발하고 있습니다. 이러한 시스템에서는 인지(Perception), 위치추정(Localization), 경로계획(Planning), 제어(Control), 다중 센서 융합(Multi-Sensor Fusion), 실시간 AI 추론(Real-Time AI Inference), 안전(Safety), 플릿 인텔리전스(Fleet Intelligence)가 하나의 통합 시스템으로 동작해야 합니다.
-
-Hills Robotics는 소규모 엔지니어링 조직을 가진 스타트업입니다. 단순한 제조 규모의 경쟁보다는 로보틱스, 인공지능, 데이터 인프라와 실제 비즈니스 운영을 연결하는 고도화된 Physical AI 아키텍처 구축을 중요한 전략으로 추진하고 있습니다.
-
-회사 홈페이지:
-
-https://hillslogis.com/
-
----
-
-## Physical AI Spider Grid (PASG)
-
-![Physical AI Spider Grid](assets/Spider_Grid.png)
-
-**Physical AI Spider Grid(PASG)**는 자율주행 로봇, Edge AI, On-Premise AI, Cloud AI, 모빌리티 플랫폼과 기업 인텔리전스(Enterprise Intelligence)를 하나의 Physical AI 생태계로 연결하기 위한 우리의 아키텍처 비전입니다.
-
-Edge AI에서는 로봇에 직접 탑재된 컴퓨팅 시스템을 기반으로 인지, 센서 융합, 위치추정, 매핑, 경로계획, 제어, 안전 및 실시간 AI 추론을 수행합니다.
-
-On-Premise AI는 여러 로봇과 운영 환경을 연결하는 집단 지능(Collective Intelligence)을 담당합니다. 고성능 GPU 컴퓨팅, 데이터 레이크(Data Lake), 디지털 트윈(Digital Twin), 시뮬레이션, 학습(Training), 플릿 오케스트레이션(Fleet Orchestration), RMS 및 기업 시스템 연동 기능을 우리가 **Intelligence Cabinet**이라고 부르는 구조에 통합할 수 있습니다.
-
-Cloud AI는 이를 파운데이션 모델(Foundation Model), 글로벌 학습(Global Learning), 도메인 간 지식(Cross-Domain Knowledge), 대규모 모델 개발 및 분산 지능(Distributed Intelligence)의 영역으로 확장합니다.
-
-우리의 목표는 단순히 새로운 이동 로봇을 만드는 것이 아닙니다.
-
-우리는 실제 물리 시스템이 요구하는 결정론적 제어(Deterministic Control), 신뢰성(Reliability), 안전(Safety), 지연시간(Latency) 및 운영 제약을 충족하면서 **Edge AI와 On-Premise AI를 현대 인공지능 기술의 실용적 최전선까지 발전시키는 것**을 목표로 합니다.
-
-또한 Physical AI는 실제 비즈니스 문제와 연결될 때 더 큰 가치를 만들 수 있습니다. PASG는 자율 시스템을 운영 워크플로(Operational Workflow), 기업 시스템, 데이터 인프라, 플릿 관리, 시뮬레이션, 최적화 및 비즈니스 의사결정 과정과 연결하도록 설계되고 있습니다.
-
-궁극적으로 AI가 물리 세계를 단순히 분석하는 것을 넘어 **인지하고(Perceive), 이해하고(Understand), 판단하고(Decide), 협업하고(Coordinate), 행동하고(Act), 학습하며(Learn), 지속적으로 개선하는(Continuously Improve)** 구조를 만드는 것이 목표입니다.
-
----
-
-## 기존 모바일 로봇을 넘어
-
-현재 Hills Robotics가 개발하고 있는 로봇 시스템은 일반적인 이동형 로봇만으로 이해해서는 안 됩니다.
-
-우리의 개발 방향에는 실제 환경의 고난도 임무를 수행하기 위한 **고성능 실외 자율주행 로봇 플랫폼(High-Performance Outdoor Autonomous Robotic Platform)**이 포함되어 있습니다.
-
-이러한 시스템은 고성능 온보드 컴퓨팅(Onboard Computing), 다중 센서(Multi-Modal Sensing), 자율주행, 실시간 인지, 위치추정, 경로계획, 안전 시스템 및 Edge AI를 통합합니다. 인프라 계층에서는 Intelligence Cabinet을 통해 On-Premise AI, GPU 컴퓨팅, 플릿 인텔리전스, 데이터 관리, 디지털 트윈, 시뮬레이션, 학습 및 운영 오케스트레이션과 연결될 수 있습니다.
-
-전체 구조는 다음과 같은 분산 지능(Distributed Intelligence) 아키텍처로 발전합니다.
-
-**Physical Robot → Edge AI → Physical AI Spider Grid → Intelligence Cabinet / On-Premise AI → Cloud AI → Enterprise & Business Systems**
-
-현재 Hills Robotics 공식 홈페이지에는 이러한 차세대 실외 자율주행 플랫폼 및 일부 관련 기술이 아직 공개되어 있지 않습니다.
-
-관련 시스템에 대한 자세한 내용은 별도로 문의해 주시기 바랍니다.
-
----
-
-## 글로벌 협업
-
-Hills Robotics는 현재 한국뿐만 아니라 여러 글로벌 프로젝트를 진행하고 있습니다.
-
-특히 **글로벌 판매망(Global Sales Network), 유통 채널(Distribution Channel), 시스템 통합(System Integration), 제조 생태계(Manufacturing Ecosystem), AI 인프라, 로보틱스 기술, 연구 역량 또는 전략적 투자 역량**을 통해 상호 보완할 수 있는 글로벌 파트너와의 협력을 적극적으로 모색하고 있습니다.
-
-현재도 여러 기술 및 비즈니스 협력이 진행되고 있습니다. 다만 일부 파트너, 프로젝트, 시스템 아키텍처 및 상업 프로그램은 기밀유지 및 비즈니스 계약에 따라 공개할 수 없습니다.
-
-Physical AI 생태계는 한 회사만으로 구축할 수 없다고 생각합니다.
-
-로봇 기업, AI 연구자, 반도체 및 컴퓨팅 기업, 센서 제조사, 소프트웨어 개발자, 대학, 시스템 통합 기업, 산업 고객, 투자자 및 글로벌 유통 파트너가 연결되는 국제적인 네트워크가 필요합니다.
-
-우리는 이제 본격적으로 **Physical AI의 새로운 영역을 개척하기 시작했으며**, 이 생태계를 함께 만들어 갈 세계 각국의 기업과 전문가들의 연결을 환영합니다.
-
----
-
-## 연구·기여·후원
-
-Statera Working Group의 저장소들은 Physical AI에 관한 기술적 논의를 확장하고 지식을 축적하는 것을 목적으로 합니다.
-
-관련 분야의 연구자, 엔지니어, 개발자, 기업, 대학 및 독립 기여자의 참여와 교류를 환영합니다.
-
-Physical AI 및 자율주행 로보틱스 공동개발, 연구 협력, 글로벌 사업 협력, 기술 및 플랫폼 통합, GitHub 기술자료 기여 또는 본 GitHub 지식 프로젝트에 대한 후원 및 Donation에 관심이 있다면 연락해 주시기 바랍니다.
-
----
-
-## Contact
-
-**Richard Minsoo Go**  
-Head of AI, Hills Robotics  
-Statera Working Group
-
-**개인 / 연구 연락처:**  
-gominsoo888@gmail.com
-
-**Hills Robotics / 비즈니스 연락처:**  
-minsoo.go@hillslogis.com
-
-**Hills Robotics:**  
-https://hillslogis.com/
-
-현재 회사 홈페이지에 공개되지 않은 **차세대 실외 자율주행 로봇 플랫폼, Physical AI Spider Grid, Intelligence Cabinet, Edge AI 및 On-Premise AI 아키텍처**와 관련한 문의는 별도로 연락해 주시기 바랍니다.
-
----
-
-**Physical AI Spider Grid (PASG)**  
-*Connecting Physical Intelligence — From Edge to Collective Intelligence — For a Smarter Real World*
-
+**Physical AI Spider Grid (PAI-SG)**  
+*Connecting Physical Intelligence — From Edge to Collective Intelligence — For a Smarter Real World*  
 **Many Robots · One Intelligence · A Smarter Tomorrow**
